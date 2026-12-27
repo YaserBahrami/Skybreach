@@ -5,10 +5,10 @@ import { dyes } from '../profile'
 export class Models {
   private templates = new Map<string, T.Group>()
   private variants = new Map<string, T.Material>()
-  async load() {
+  async load(names = ['islands', 'fortress']) {
     const loader = new GLTFLoader()
     for (const gltf of await Promise.all(
-      ['islands', 'fortress'].map((name) => loader.loadAsync('./' + name + '.glb')),
+      names.map((name) => loader.loadAsync('./' + name + '.glb')),
     )) {
       for (const obj of gltf.scene.children) {
         const group = new T.Group()

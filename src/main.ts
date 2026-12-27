@@ -35,6 +35,14 @@ import { Blueprint } from './editor'
 import { AudioBus } from './sound'
 import * as ui from './ui'
 
+import { atlas, workshop, workshopAction } from './campaign/atlas'
+import { loadProgress, saveProgress, unlocked, win } from './campaign/progress'
+import { levels } from './campaign/levels'
+import { Play, brief, stars, escapeText } from './campaign/play'
+import { Stage } from './campaign/stage'
+import type { Level } from './campaign/types'
+import type { Mission } from './campaign/engine'
+
 const app = document.querySelector('main')!
 const canvas = document.querySelector('canvas')!
 const panel = document.querySelector('dialog')!
@@ -42,6 +50,54 @@ const toastBox = document.getElementById('toast')!
 const p = load()
 const sound = new AudioBus(p.settings)
 let world: World
+let stage:Stage, play:Play|undefined, progress:ReturnType<typeof loadProgress>
+let onChart=false
+function saveRoute(){
+ if(!saveProgress(progress))toast('Could not save campaign progress on this device.')
+}
+function unloadMission(){
+ play=undefined
+ delete document.body.dataset.region
+ delete app.dataset.mission
+ delete app.dataset.shots
+ delete app.dataset.phase
+}
+function chart(index?:number){
+ unloadMission()
+ clearSession()
+ onChart=true
+ progress??=loadProgress()
+ document.body.dataset.scene='chart'
+ app.innerHTML=atlas(progress,index)
+ sound.region()
+}
+function sail(level:Level,draft=false){
+ dismiss()
+ onChart=false
+ document.body.dataset.scene='mission'
+ play=new Play(level,app,stage,sound,progress,draft,p.settings.reduced,missionEnd)
+}
+function missionEnd(m:Mission){
+ const victory=m.phase==='won',l=m.level,draft=play!.draft
+ const result=victory&&!draft?win(progress,l.id,m.stars,m.shots):undefined
+ if(result)saveRoute()
+ const next=victory&&!draft?levels.find(it=>it.id===l.id+1):undefined
+ show(`<div class="orders"><h2 id="heading">${victory?next||draft?'Skyway clear!':'Campaign complete!':escapeText(m.reason)}</h2>
+ ${victory?stars(m.stars):''}<b class="callout">${escapeText(l.name)} · ${m.shots} shots</b>
+ <p>${victory?result?`<strong>+${result.ore} ore · ${progress.ore} in workshop</strong><br>${result.rewards.join(' · ')}`:'Test complete':escapeText(l.brief)}</p>
+ ${next?`<button class="gold wide" data-act="brief" data-value="${next.id}">Next · ${next.name} ${ui.icon('ChevronRight')}</button>`:''}
+ <div class="row stretch"><button data-act="retry" class="${!victory?'gold':''}">${ui.icon('RotateCcw')} Retry</button>
+ <button data-act="${draft?'author':'chart'}" data-value="${l.world}">${draft?'Edit':'Map'}</button>
+ ${draft?'':'<button data-act="workshop">Workshop</button>'}</div></div>`,'results')
+}
+function pauseFlight(){
+ const l=play!.level
+ show(`<div class="orders"><h2 id="heading">${escapeText(l.name)}</h2><p>${escapeText(l.brief)}</p><p>★ ${play!.mission.bonus}</p>
+ <button data-act="close" class="gold wide">Resume</button><div class="row stretch">
+ <button data-act="retry">Retry</button>
+ <button data-act="${play!.draft?'author':'chart'}" data-value="${l.world}">${play!.draft?'Edit':'Map'}</button>
+ <button data-act="settings">Settings</button></div></div>`,'pauseFlight')
+}
 let session: Session | undefined, blueprint: Blueprint | undefined
 let modal = '',
   mode: Mode = 'Skirmish',
@@ -63,6 +119,8 @@ function persist() {
 }
 function close() {
   if (modal === 'results') return
+  if(modal==='brief'&&play){chart(play.level.world);return}
+  if(modal==='settings'&&play){pauseFlight();return}
   if (modal === 'settings' && session) {
     openPanel('pause')
     return
@@ -76,7 +134,7 @@ function dismiss() {
   panel.replaceChildren()
 }
 function show(html: string, name: string) {
-  paused = !!session
+  paused = !!session||!!play
   modal = name
   const focus = panel.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
   panel.innerHTML = html
@@ -124,6 +182,9 @@ function clearSession() {
   delete app.dataset.active
 }
 function menu() {
+  onChart=false
+  unloadMission()
+  sound.region()
   delete drafts[0]
   delete drafts[1]
   clearSession()
@@ -216,6 +277,38 @@ function notifyLock(rank: number) {
 function act(action: string, v: string) {
   const n = Number(v)
   switch (action) {
+    case 'chart':
+      chart(v===''?undefined:n);return
+    case 'brief':{
+      if(!unlocked(progress,n))return
+      const l=levels.find(l=>l.id===n)!
+      if(play)chart(l.world)
+      show(brief(l,progress),'brief')
+      return
+    }
+    case 'sail':{
+      if(!unlocked(progress,n))return
+      const l=levels.find(l=>l.id===n)!
+      show('<h2 id="heading">Raising the islands…</h2>','loading')
+      stage.load().then(()=>{if(modal==='loading')sail(l)}).catch(e=>{console.error(e);chart();toast('Unable to load campaign art. Try again.')})
+      return
+    }
+    case 'workshop':
+      if(play)chart(play.level.world)
+      app.innerHTML=workshop(progress)
+      return
+    case 'forge':
+    case 'trail':{
+      const pos=app.querySelector('.atlas-work')!.scrollTop
+      if(workshopAction(progress,action,v)){
+        saveRoute()
+        app.innerHTML=workshop(progress)
+        app.querySelector('.atlas-work')!.scrollTop=pos
+      }
+      return
+    }
+    case 'leaveFlight':pauseFlight();return
+    case 'retry':if(play)sail(play.level,play.draft);return
     case 'home':
       if (session?.setup.test && blueprint) {
         clearSession()
@@ -337,6 +430,7 @@ function act(action: string, v: string) {
       edit(true)
       return
   }
+  if(play){play.action(action,v);return}
   if (!blueprint) return
   const b = blueprint
   switch (action) {
@@ -403,7 +497,7 @@ document.addEventListener('input', (e) => {
     p.settings[k] = el.checked
     document.body.classList.toggle('reduce', p.settings.reduced)
     world.resize()
-    if (!session) app.innerHTML = ui.menu(p)
+    if (!session&&!play) app.innerHTML = ui.menu(p)
   } else if (el.id === 'angle' || el.id === 'power') {
     session?.adjust(el.id, Number(el.value))
     return
@@ -413,11 +507,12 @@ document.addEventListener('input', (e) => {
   persist()
 })
 function target(e: PointerEvent) {
+  if(play&&!paused)play.point(e.clientX,e.clientY)
   if (!session?.ready || paused) return
   session.point(world.target(e.clientX, e.clientY), e.shiftKey)
 }
 canvas.addEventListener('pointerdown', (e) => {
-  if (session?.ready) {
+  if (session?.ready||play) {
     sound.unlock()
     canvas.setPointerCapture(e.pointerId)
     target(e)
@@ -428,6 +523,8 @@ canvas.addEventListener('pointermove', (e) => {
 })
 document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || panel.open) return
+  if(play){if(e.key==='Escape')pauseFlight();else play.key(e);return}
+  if(onChart&&e.key==='Escape'){menu();return}
   if (e.key === 'Escape') {
     if (session && session.s.phase !== 'over') {
       e.preventDefault()
@@ -458,6 +555,7 @@ document.addEventListener('visibilitychange', () => {
   previous = 0
   if (document.hidden) {
     sound.suspend()
+    if(play&&!panel.open)pauseFlight()
     if (session && !panel.open && session.s.phase !== 'over') openPanel('pause')
   } else if (world) sound.unlock()
 })
@@ -466,7 +564,8 @@ function frame(now: number) {
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 1 / 60
     if (!paused && (!modal || now - previous >= 1000 / 18)) {
       session?.tick(dt)
-      world.draw(dt, session ? [session.aim[0].angle, session.aim[1].angle] : [21, 24])
+      if(play)play.tick(dt)
+      else if(!onChart)world.draw(dt, session ? [session.aim[0].angle, session.aim[1].angle] : [21, 24])
       previous = now
     }
   }
@@ -476,6 +575,7 @@ async function boot() {
   document.body.classList.toggle('reduce', p.settings.reduced)
   world = new World(canvas, p.settings)
   await Promise.all([world.load(), initPhysics(), document.fonts.ready])
+  stage=new Stage(world.surface(),p)
   menu()
   frame(performance.now())
 }

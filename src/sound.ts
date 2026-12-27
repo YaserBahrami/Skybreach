@@ -1,3 +1,4 @@
+import type { Cue } from './campaign/types'
 import type { Options } from './profile'
 import type { BattleEvent } from './game/types'
 
@@ -9,6 +10,9 @@ export class AudioBus {
   private fx?: GainNode
   private noise?: AudioBuffer
   private lastBreak = -10
+  private score = -1
+  private ambience?: BiquadFilterNode
+  private air?: GainNode
   constructor(private opts: Options) {
     this.track.loop = true
   }
@@ -32,6 +36,7 @@ export class AudioBus {
         wind.loop = true
         const band = c.createBiquadFilter(),
           g = c.createGain()
+        this.ambience=band; this.air=g
         band.type = 'bandpass'
         band.frequency.value = 380
         band.Q.value = 0.6
@@ -44,6 +49,38 @@ export class AudioBus {
     } catch {
       /* A blocked audio device must not stop play. */
     }
+  }
+  region(index=-1,boss=false){
+    const score=boss?5:index
+    if(this.ambience&&this.air){
+      this.ambience.frequency.setTargetAtTime([510,275,1350,125,820][index]??380,0,.25)
+      this.air.gain.setTargetAtTime([.022,.08,.028,.12,.018][index]??.038,0,.25)
+    }
+    if(this.score===score)return
+    this.score=score
+    this.track.src=score<0?'./onward.mp3':'./music/'+score+'.mp3'
+    this.unlock()
+  }
+  cue(e:Cue){
+    const {type,weapon}=e
+    const at={x:e.x,y:e.y,side:0 as const}
+    if(type==='launch'||type==='impact'){
+      if(weapon==='Frost')this.note(2200,680,.5,.21,0,'triangle')
+      if(weapon==='Flare')this.note(360,6000,.61,.62,.01,'noise')
+      if(weapon==='Storm')this.note(960,62,.37,.23,0,'sawtooth')
+      this.event({...at,type,ammo:weapon==='Bolt'||weapon==='Storm'?'Bolt':weapon==='Bomb'?'Bomb':'Ball'})
+    }else if(type==='blast')this.event({...at,type:'powder'})
+    else if(type==='break'||type==='fall')this.event({...at,type,tile:'Wood'})
+    else if(type==='shield'||type==='miss')this.event({...at,type,ammo:'Ball'})
+    else if(type==='attack'){
+      this.note(185,64,.42,.18,0,'square')
+      this.note(2600,90,.52,.49,.14,'noise')
+    }else if(type==='arc')this.note(3100,105,.17,.11,.02,'sawtooth')
+    else if(type==='freeze')this.note(1850,2950,.5,.1)
+    else if(type==='fire')this.note(870,110,.48,.4,0,'noise')
+    else if(type==='repair')this.note(450,1120,.4,.33,0,'triangle')
+    else if(type==='wave')this.note(210,95,.64,.17,0,'sawtooth')
+    else this.end(type==='win')
   }
   suspend() {
     this.track.pause()

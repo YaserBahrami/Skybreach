@@ -78,6 +78,10 @@ export class World {
     window.addEventListener('resize', () => this.resize())
     canvas.addEventListener('webglcontextrestored', () => this.resize())
   }
+  /** Both game modes share one GL context, the GLB library and the overlay. */
+  surface() {
+    return { gl: this.gl, kit: this.kit, ctx: this.ctx }
+  }
   async load() {
     await this.kit.load()
     for (const name of ['Ball', 'Bomb', 'Bolt'] as const) {

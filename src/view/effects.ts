@@ -86,8 +86,8 @@ export class Effects {
       }),
     )
   }
-  trail(p: Point) {
-    if (!this.reduced) this.spawn(p.x, p.y, 0.5, random(0.2), 0.5, 0, 0.095, 0.42, 0, '#fff4ce', true)
+  trail(p: Point, tint = '#fff4ce') {
+    if (!this.reduced) this.spawn(p.x, p.y, 0.5, random(0.2), 0.5, 0, 0.095, 0.42, 0, tint, true)
   }
   spray(v: T.Vector3, scale: number) {
     if (!this.reduced)
@@ -104,7 +104,7 @@ export class Effects {
         '#d7fcff',
       )
   }
-  event(e: BattleEvent) {
+  event(e: BattleEvent, tint?: string) {
     const { x, y, type } = e
     if (type === 'turn') return
     const launch = type === 'launch',
@@ -123,7 +123,7 @@ export class Effects {
     if (launch || impact || ability) {
       this.shake = this.reduced ? 0 : 0.24 * size
       this.flash.position.set(x, y, 1.5)
-      this.flash.color.set(ability ? '#50cfff' : '#ffbf49')
+      this.flash.color.set(tint ?? (ability ? '#50cfff' : '#ffbf49'))
       this.flash.intensity = 22 * size
       this.shock.position.set(x, y, 1.45)
       this.hit = size
@@ -134,7 +134,7 @@ export class Effects {
         v = (2 + Math.random() * 9) * size
       const stone = i % 3 === 0 && !launch && !ability,
         smoke = i % 4 === 1 && !ability
-      const c = stone ? chips[i % 5] : smoke ? '#e7dcd5' : ability ? '#8cffff' : fire[i % 5]
+      const c = stone ? chips[i % 5] : smoke ? '#e7dcd5' : tint && i % 2 ? tint : ability ? '#8cffff' : fire[i % 5]
       this.spawn(
         x,
         y,

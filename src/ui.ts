@@ -1,4 +1,5 @@
 import {
+  Map as MapIcon,
   Settings,
   Volume2,
   VolumeX,
@@ -51,6 +52,7 @@ import {
 import { validCheckpoint } from './game/checkpoint'
 
 const icons = {
+  MapIcon,
   Settings,
   Volume2,
   VolumeX,
@@ -140,8 +142,8 @@ export function menu(p: Profile) {
     <div class="row">${square('mute', p.settings.muted ? 'Unmute' : 'Mute', p.settings.muted ? 'VolumeX' : 'Volume2')}${square('settings', 'Settings', 'Settings')}</div></header>
     <h1><img draggable="false" src="./logo.webp" alt="Skybreach"></h1>
     <div class="actions">
-      ${btn(saved ? 'continue' : 'battle', '<img class="blades" alt="" src="./blades.svg">' + (saved ? 'Continue' : 'Battle'), 'gold battle')}
-      ${saved ? named('battle', 'New battle', 'Swords', 'major') : ''}
+      ${btn('chart', icon('MapIcon') + 'Campaign', 'gold battle route')}
+      <div class="duel-row">${btn('battle','<img class="blades" alt="" src="./blades.svg">' + (saved?'New battle':'Battle'),'major')}${saved?named('continue','Resume','Play','major'):''}</div>
       ${btn('editor', '<span class="castle-icon">' + image('Turret') + image('Roof') + '</span>Fortress', 'major')}
       ${btn('crew', image(p.teams[0].unit) + 'Crew', 'major')}
     </div>
