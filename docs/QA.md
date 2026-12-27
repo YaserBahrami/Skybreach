@@ -21,3 +21,7 @@ Chromium, Firefox, WebKit, emulated Pixel 5 and emulated iPhone 14 each complete
 ## Limits
 
 Mobile checks used browser emulation. Physical iPhone, iPad and Android GPU performance, thermal throttling and hardware audio behavior were not measured. Site storage is local to each browser and origin. The GitHub Actions workflow runs unit tests and builds the site. Run the browser suite separately before shipping a change to gameplay or presentation.
+
+## Hosted release
+
+[The initial Pages run](https://github.com/YaserBahrami/Skybreach/actions/runs/52052585456) built on Ubuntu with Node.js 24 and deployed the artifact. A Chrome session loaded [the public game](https://yaserbahrami.github.io/Skybreach/), completed training, saw the Ranger and Bolt unlock, returned to the menu and opened a Stormwatch skirmish. No HTTP error responses or uncaught page errors occurred. A runner warning about an older artifact action prompted an update to the Node.js 24 Pages actions.

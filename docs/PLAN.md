@@ -16,3 +16,4 @@ Release target — a single-player or pass-and-play artillery duel in a sky arch
 - Reworked the narrow HUD, reduced camera motion, added target zoom and brought the portrait fort preview above the grid. Replaced temporary color variations with individual sky paintings.
 - Reduced the title image from about 1.7 MB to 365 KB, separated the engine bundles and reused particle buffers. Completed the [verification pass](QA.md).
 - Configured the public Skybreach repository for the Pages workflow. The local release includes source, editable artwork, tests, credits and deployment instructions.
+- Published the [playable release](https://yaserbahrami.github.io/Skybreach/) and verified a full training battle and second arena on GitHub Pages.
