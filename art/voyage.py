@@ -753,6 +753,295 @@ def sanctuary():
     wheel.build()
 
 
+# The five guardians sit behind separate, collidable mission pieces. Their rims and
+# armour avoid circular red-and-white markings so the target beacon stays distinct.
+def gear(x,y,z,r,c,rim,hub,teeth=12):
+    ring((x,y,z),r,r*.74,r*.35,[rim,c,rim,c],teeth*2)
+    for i in range(teeth):
+        a=i*tau/teeth
+        box((x+r*sin(a),y,z+r*cos(a)),(.33*r,.35*r,.24*r),c,rot=ry(a))
+        if i%3==0:
+            line((x,y,z),(x+.853*r*sin(a),y,z+.853*r*cos(a)),.113*r,rim,5)
+    dial(x,y-.13*r,z,r,[(.389,rim),(.221,hub)],10)
+
+
+def walker():
+    body=Part('Boss0')
+    # Oak carapace girdled by an iron belt. The gate doubles as its visor.
+    box((0,0,-.112),(3.895,1.56,1.228),bark,.139)
+    for i in range(-6,7):
+        box((i*.29,-.782,-.083),(.276,.133,.973),pick([oak,'C7753E','CD7B43']),.016)
+    for z,c in [(-.57,navy),(.454,steel)]:
+        box((0,0,z),(4.197,1.761,.206),c,.062)
+        for i in range(-6,7):
+            cyl((i*.312,-.895,z),.045,.065,brass,6,front)
+    for s in [-1,1]:
+        x=s*1.494
+        box((1.099*s,-.867,-.024),(.163,.111,1.034),brass,.041,ry(.589*s))
+        # Twin crenellated towers and wind-torn valley banners.
+        lathe((x,0,.445),[(0,.522),(.126,.547),(.262,.457),(.82,.44),(.93,.523),(1.051,.525)],
+              cream,10,bands=[brass,shade,stone[2],mortar,white])
+        for a,b in circle(8):
+            box((x+.464*a,.464*b,1.583),(.214,.193,.228),white,.027,rz(math.atan2(b,a)))
+        for u in [-1,1]:
+            arch((x+.147*u,-.43,.832),.158,.341,bark,.032)
+            arch((x+.147*u,-.453,.862),.092,.279,glint,.021)
+        cyl((x,0,1.823),.032,.782,bark,7)
+        orb((x,0,2.24),(.086,.086,.084),gold,6,3)
+        plaque((x,0,2.135),[(.023*s,0),(.747*s,-.024),(.578*s,-.166),(.741*s,-.332),(.022*s,-.307)],'217745',.052)
+        gem((x+.295*s,-.029,1.984),.09,.122,lime,glint,.025)
+        # Siege rams with reinforced hardwood striking pads.
+        lathe((s*1.685,0,-.053),[(.208,.493),(.448,.389),(.624,.316),(.711,.481),
+                                  (.913,.468),(1.134,.371)],steel,8,ry(s*pi/2),[steel,gold,brass,navy,steel])
+        for v in [-1,0,1]:
+            line((2.716*s,-.039,-.053+.238*v),(3.051*s,-.043,-.052+.242*v),.147,glint,6,.013)
+        gear(x,-.979,0,.376,'487044',bark,gold)
+    lathe((0,.12,.412),[(0,.825),(.352,.763),(.726,.838),(.836,.908)],stone[3],10,bands=[shade,cream,brass])
+    lathe((0,.12,1.191),[(0,1.069),(.12,1.067),(.55,.562),(.871,.064)],'3D9952',10,bands=[pine,'45AC43',leaf])
+    orb((0,.12,2.084),(.139,.124,.117),gold)
+    arch((0,-.855,-.584),1.634,1.657,brass,.14)
+    arch((0,-.943,-.584),1.46,1.586,cream,.112)
+    arch((0,-1.019,-.584),1.213,1.463,navy,.063)
+    for i in range(-2,3):
+        box((i*.194,-1.049,-.384),(.094,.063,.317),steel,.023)
+    for s in [-1,1]:
+        box((s*.271,-1.071,.199),(.354,.082,.212),glint,.031,ry(-.32*s))
+        box((s*.351,-1.103,.404),(.799,.093,.21),pine,.037,ry(-.264*s))
+    star((0,-1.149,.748),.243,gold,.05)
+    body.build()
+    for s in [-1,1]:
+        x=.987*s
+        leg=Part('StrideL' if s<0 else 'StrideR',body,(x,0,-.514))
+        for j in [-1,1]:
+            u=s*(1.487+.184*j)
+            line((x+.185*j,0,-.473),(u,0,-1.311),.132,steel)
+            line((u,0,-1.311),(x+.265*j,0,-1.917),.138,brass)
+        dial(s*1.487,-.283,-1.292,.423,[(1,navy),(.826,steel),(.618,gold),(.37,bark)])
+        line((s*1.487,-.123,-1.331),(x,-.136,-1.897),.205,brass,7)
+        box((x,-.103,-1.931),(1.082,1.192,.431),navy,.094)
+        box((x,-.075,-1.734),(.911,.974,.246),steel,.064)
+        for j in [-1,0,1]:
+            box((x+.337*j,-.65,-1.944),(.312,.297,.366),brass,.046)
+        leg.build()
+
+
+def dreadnought():
+    hull=Part('Boss1')
+    # Tide cutter. A narwhal ram and ironclad lower deck below double lateen sails.
+    shape=[(-2.607,-.194),(-2.367,-1.097),(-1.638,-1.784),(1.991,-1.772),
+           (2.49,-1.198),(2.666,-.011),(1.119,-.274),(-1.753,-.324)]
+    plaque((0,0,0),shape,navy,1.283)
+    plaque((0,-.649,0),[(-2.35,-1.029),(-1.699,-1.654),(1.984,-1.654),(2.457,-1.089)],'0E797B',.045)
+    for z,width,c in [(-1.532,3.931,brass),(-1.27,4.404,teal),(-1.078,4.794,gold),(-.292,5.145,brass)]:
+        box((.093,0,z),(width,1.473,.098),c,.032)
+    for i in range(7):
+        dial((i-3)*.589,-.667,-.752,.228,[(1,steel),(.816,brass),(.625,dark)],9)
+    for s in [-1,1]:
+        x=s*1.675
+        lathe((x,0,-.246),[(0,.587),(.355,.509),(.579,.588),(.672,.59)],
+              steel,9,bands=[steel,teal,gold])
+        for a in [-1,0,1]:
+            dial(x+a*.255,-.444,.084,.108,[(1,navy),(.762,aqua)],7)
+        for j in range(3):
+            box((x+(j-1)*.371,-.035,.467),(.204,.711,.196),navy,.032)
+    for a in [-1,0,1]:
+        line((1.876+.183*a,.29,-.061),(2.23+.228*a,.267,.799-.145*a),.106,navy,7)
+        cyl((2.23+.228*a,.267,.799-.145*a),.127,.109,brass,8,ry(.337))
+    for x,h in [(.342,2.127),(-1.196,1.419)]:
+        cyl((x,.02,h*.5-.142),.066,h+.562,bark)
+        orb((x,.02,h+.167),(.097,.091,.106),gold,8,4)
+    line((.342,.033,2.17),(-2.286,.183,.249),.026,shade)
+    line((.342,.033,2.17),(2.135,.18,.162),.026,shade)
+    plaque((.342,-.06,2.161),[(.062,.01),(.871,.157),(.652,-.061),(.973,-.193),(.075,-.315)],scarlet,.059)
+    for x,y,k in [(-1.204,-.034,.63),(.342,-.183,.953)]:
+        # Repeated curved profiles model the belly of the canvas.
+        for j in range(4):
+            span=2.17*k/4
+            u=x+(j-1.5)*span
+            top=1.881*k
+            lower=.176*k
+            lathe((u,y,0),[(lower,span*.495,.049),((top+lower)/2,span*.486,.282),(top,span*.467,.052)],
+                  teal,8,bands=['2AC3BC','27BCB4'] if j in [1,2] else [teal,'159C9E'])
+        for z in [.167*k,1.88*k]:
+            cyl((x,y,z),.061,2.473*k,brass,7,right)
+        crest((x,y-.302,1.038*k),.58*k)
+    line((-2.3,-.093,-.517),(-3.079,-.094,.64),.272,glint,7,.025)
+    dial(-2.281,-.625,-.203,.381,[(1,brass),(.833,gold),(.709,aqua),(.41,navy)])
+    gear(1.786,-.792,-.999,.687,brass,navy,glint)
+    hull.build()
+    guns=Part('Broadside',hull,(0,-.714,-.718))
+    for j in [-1,0,1]:
+        lathe((j*.678,-.676,-.71),[(0,.192),(.14,.21),(.363,.17),(.392,.229),(.491,.228)],
+              dark,10,front@ry(-.7),[gold,steel,brass,gold])
+    guns.build()
+
+
+def icegiant():
+    sky_steel = "7296D1"
+    torso=Part('Boss2')
+    # Cold-forged glacier giant, with two huge gauntlets joined at the shoulders.
+    lathe((0,.035,0),[(-1.436,.47),(-1.133,.713),(-.909,.828),(-.707,.914),(-.163,1.216),
+                        (.418,1.392),(.647,1.157),(.791,.91)],azure,10,
+          bands=[navy,steel,azure,navy,'2D64BB',sky_steel,navy])
+    for s in [-1,1]:
+        x=s*.699
+        box((x,.059,-1.436),(.682,.71,.837),steel,.111,ry(-.182*s))
+        box((x,-.11,-1.878),(1.129,1.139,.53),navy,.143)
+        for j in [-1,0,1]:
+            box((x+.334*j,-.621,-1.871),(.289,.326,.456),frost[1],.059)
+        for j in range(3):
+            shard(s*(.911+.318*j),.153,.39,.304,1.439-j*.19,s*(.279+.241*j))
+        plaque((0,-.963,-.131),[(.042*s,-.118),(.358*s,-.723),(.959*s,-.303),
+                                   (1.216*s,.261),(1.352*s,.711),(.368*s,.387)],'449EEB',.099)
+        plaque((0,-1.035,-.131),[(.055*s,.063),(.338*s,-.272),(.915*s,.099),
+                                   (1.342*s,.685),(.397*s,.367)],ice,.057)
+    dial(0,-1.122,-.373,.521,[(1,navy),(.9,steel),(.78,indigo)])
+    gem((0,-1.243,-.373),.309,.407,cyan,ice,.175)
+    box((0,0,1.079),(1.522,1.228,1.191),sky_steel,.222)
+    box((0,-.472,1.049),(1.483,.471,.756),navy,.176)
+    for s in [-1,1]:
+        box((s*.335,-.731,1.122),(.406,.143,.221),aqua,.058,ry(-.395*s))
+        box((s*.407,-.774,1.316),(.807,.181,.221),ice,.046,ry(-.286*s))
+        shard(s*.591,-.064,1.526,.226,.726,s*.447)
+        shard(s*.659,-.328,.917,.209,.636,pi-s*.241)
+    for i in range(-2,3):
+        lathe((i*.202,-.751,.896),[(-.61+abs(i)*.105,.012),(-.166,.113),(0,.093)],steel,6,bands=['B7EEFF',sky_steel])
+    shard(0,-.089,1.473,.356,.896)
+    gem((0,-.663,1.584),.159,.26,violet,iris,.079)
+    torso.build()
+    for s in [-1,1]:
+        x=s*1.522
+        arm=Part('FistL' if s<0 else 'FistR',torso,(x,0,.214))
+        line((s*.948,0,.336),(s*2.231,0,-.312),.334,navy,8)
+        orb((x,0,.296),(.644,.723,.64),sky_steel,8,5)
+        dial(x,-.527,.261,.411,[(1,navy),(.783,silver),(.528,azure),(.312,cyan)])
+        for k in [-1,0,1]:
+            shard(x+s*(.312*k+.087),.014,.701,.206,.667+k*.192,s*(.401+.242*k))
+        x=s*2.176
+        box((x,0,-.704),(1.319,1.381,1.181),azure,.176,ry(-s*.235))
+        for j in range(3):
+            u=x+s*(j-1)*.367
+            box((u,-.546,-.736+(j-1)*.112),(.389,.666,.812),ice,.089,ry(-s*.235))
+            shard(u,-.545,-1.022+(j-1)*.112,.192,.521,pi-s*.135)
+        box((x-.427*s,-.762,-.479),(.51,.526,.552),frost[0],.112,ry(.326*s))
+        arm.build()
+
+
+def wyrm():
+    frame=Part('Boss3')
+    # A furnace on articulated scales. Teeth stay attached to their moving jaw.
+    segments=[(-1.344,.897,.449),(-1.057,.536,.482),(-.93,.112,.511),
+              (-.682,-.338,.658),(-.19,-.633,.769),(.496,-.7,.678),
+              (1.038,-.849,.52),(1.582,-1.135,.37),(2.15,-1.153,.281),
+              (2.546,-.768,.232),(2.64,-.308,.156),(2.392,.065,.075)]
+    for i,(x,z,r) in enumerate(segments):
+        orb((x,0,z),(r*1.152,r*.903,r*1.054),red if i%2 else volcanic[0],9,5)
+        if i>0:
+            prev_x,prev_z,prev_r = segments[i-1]
+            line((prev_x,0,prev_z),(x,0,z),prev_r*.862,scarlet,9,r*.821)
+        ang=min(i*.35-pi*.5,pi*.5)
+        u,v = sin(ang),cos(ang)
+        if i<10:
+            line((x+.671*r*u,0,z+.671*r*v),(x+1.681*r*u+.224,0,z+1.61*r*v),.362*r,brass,6,.012)
+        gem((x,-r*.875,z),.741*r,.608*r,brass,gold,.132,front@rz(ang))
+    for u,s in [(-.488,-1),(.823,1)]:
+        a=(u,.081,-.807)
+        b=(u+.216*s,.04,-1.33)
+        c=(u+.077*s,0,-1.796)
+        line(a,b,.277,red,6,.209)
+        line(b,c,.189,steel,7,.156)
+        dial(b[0],-.133,b[2],.239,[(1,coal),(.77,brass),(.43,scarlet)])
+        for j in range(3):
+            x=c[0]-.038*j
+            y=.252-.226*j
+            line((x,y,-1.724),(x-.392,y,-2.041),.159,glint,6,.025)
+    # Cast-metal skull with horn, nostril vents and illuminated eye.
+    plaque((0,0,0),[(-2.904,.624),(-2.943,1.074),(-2.526,1.168),(-2.104,1.563),
+                      (-1.502,1.513),(-1.222,1.162),(-1.412,.625)],scarlet,.823)
+    plaque((0,-.416,0),[(-2.437,.863),(-2.329,1.21),(-1.822,1.448),(-1.309,1.155),
+                          (-1.877,.871)],coal,.081)
+    plaque((0,-.482,0),[(-2.373,1.096),(-1.872,1.308),(-1.961,1.057),(-2.184,.981)],glint,.066)
+    box((-2.102,-.521,1.13),(.071,.047,.259),coal,.014,ry(.211))
+    box((-2.671,-.416,.936),(.213,.089,.076),bark,.019,ry(.185))
+    dial(-1.581,-.455,.831,.309,[(1,dark),(.72,brass),(.451,coal),(.275,scarlet)])
+    for y in [-.144,.237]:
+        line((-1.931,y,1.316),(-1.297,y,1.636),.223,brass,7,.159)
+        line((-1.297,y,1.636),(-1.011,y,2.069),.159,glint,7,.029)
+    for j in range(4):
+        u=-2.795+j*.315
+        line((u,-.268,.673),(u+.055,-.272,.254+(j%2)*.133),.12,white,6,.011)
+    gear(.052,-.622,-.629,.548,brass,coal,gold)
+    dial(.052,-.791,-.629,.392,[(1,red),(.827,scarlet),(.612,'FF9621'),(.421,glint)])
+    frame.build()
+    jaw=Part('DragonJaw',frame,(-1.581,0,.831))
+    plaque((0,0,0),[(-1.607,.788),(-1.386,.592),(-1.908,.017),(-2.91,-.123),
+                       (-2.929,.114),(-2.091,.311)],red,.688)
+    line((-2.874,-.293,.108),(-1.924,-.271,.294),.091,gold)
+    for j in range(3):
+        u=-2.68+j*.331
+        line((u,-.287,.128+.058*j),(u+.106,-.278,.362+.05*j),.097,cream,6,.012)
+    jaw.build()
+    wing=Part('DragonWing',frame,(.23,.207,-.529))
+    waypoints=[(.03,.483),(.764,2.197),(1.887,2.056),(3.021,1.133),(2.421,1.077),
+               (2.114,.381),(1.488,.54),(1.196,-.199),(.742,-.123),(.418,-.548)]
+    plaque((0,.14,0),waypoints,red,.206)
+    line((.23,.099,-.529),(.03,.035,.483),.176,brass,8,.112)
+    dial(.254,.007,-.218,.234,[(1,coal),(.77,brass),(.441,scarlet)])
+    for i,j in [(0,1),(1,2),(2,3),(1,5),(1,7),(1,9)]:
+        u,v=waypoints[i]
+        x,z=waypoints[j]
+        line((u,.021,v),(x,.021,z),.096,coal,7,.059)
+        line((u,-.054,v),(x,-.054,z),.038,'FF7E18',6,.022)
+    for i in [1,2]:
+        u,v=waypoints[i]
+        dial(u,-.04,v,.132,[(1,brass),(.781,gold),(.399,coal)],8)
+    wing.build()
+
+
+def orrery():
+    altar=Part('Boss4')
+    # A moving astronomical clock surrounded by spears of ivory stone.
+    for s in [-1,1]:
+        for j in range(3):
+            u=1.678+.496*j
+            h=1.664-j*.337
+            lathe((s*u,.184,0),[(-h*.748,.012),(-h*.55,.314),(-h*.458,.292),
+                        (h*.259,.23),(h*.308,.302),(h*.366,.273),(h*.93,.111),(h,.018)],gold,8,
+                  bands=[purple,gold,white,brass,gold,indigo,violet])
+            gem((s*u,-.083,-.088),.094,.253,teal,cyan,.103)
+            for k in [-1,1]:
+                plaque((0,.196,-.176),[(s*(u-.071),.146*k),(s*(u+.363),.426*k),
+                                         (s*(u+.531),.093*k),(s*(u+.166),-.136*k)],gold,.167)
+        plaque((0,.037,0),[(s*.662,-1.027),(s*1.973,-.449),(s*2.911,-.361),
+                             (s*2.194,-.967),(s*1.392,-1.081)],indigo,.448)
+        line((s*1.345,-.17,-1.04),(s*2.919,-.203,-.363),.084,glint,7,.023)
+    orb((0,0,0),(1.314,.779,1.307),indigo,16,7)
+    ring((0,-.603,0),1.288,1.233,.251,[brass,gold,glint,brass],36)
+    ring((0,-.821,0),.677,.544,.181,[glint,gold,brass,gold],16)
+    for s in [-1,1]:
+        plaque((0,-.724,0),[(.021*s,.202),(.233*s,.443),(.832*s,.533),(.634*s,.208),
+                              (.418*s,.127),(.694*s,-.306),(.406*s,-.991),(.092*s,-.427)],cream,.074)
+    gem((0,-.877,0),.383,.557,cyan,ice,.221)
+    gem((0,-1.097,0),.129,.301,indigo,purple,.088)
+    altar.build()
+    rim=Part('SunWheel',altar)
+    ring((0,0,0),1.927,1.821,.208,[brass,gold,white,gold],48)
+    for i in range(12):
+        a=tau*i/12
+        x,z=1.892*sin(a),1.892*cos(a)
+        k=.348 if i%3 else .642
+        gem((x,-.112,z),.233,k,brass,glint,.187,front@rz(-a))
+        gem((x,-.293,z),.123,k*.526,purple,violet,.089,front@rz(-a))
+    rim.build()
+    moon=Part('MoonWheel',altar)
+    ring((0,-.226,0),1.638,1.437,.256,[indigo,violet,gold,purple],32)
+    for i in range(16):
+        a=tau*i/16
+        gem((1.541*sin(a),-.362,1.541*cos(a)),.103,.177,ice,iris,.083,front@rz(-a))
+        star((.934*sin(a),-.838,.934*cos(a)),.11,glint)
+    moon.build()
+
+
 def build():
     beacon()
     guide()
@@ -763,7 +1052,7 @@ def build():
         f()
     for i in range(1,5):
         rootland(i)
-    for f in [haven,icecourt,caldera,sanctuary]:
+    for f in [haven,icecourt,caldera,sanctuary,walker,dreadnought,icegiant,wyrm,orrery]:
         f()
 
 
@@ -771,6 +1060,12 @@ rotations = {'Windmill':(1,-tau,True),'DroneRotor':(2,tau*2,True),'FriendHand':(
 rotations.update({'ShipSail':(1,.13,False),'Aegis':(1,tau,True),'Saplings':(1,.04,False)})
 rotations.update({'LightBeacon':(2,tau,True),'PearlCrown':(2,tau,True),
                   'LavaPlume':(1,.09,False),'Eclipse':(1,-tau,True),'Gunner':(1,.33,False)})
+
+
+rotations.update({'StrideL':(1,.26,False),'StrideR':(1,-.26,False),
+                  'Broadside':(1,.18,False),'FistL':(1,.32,False),'FistR':(1,-.32,False),
+                  'DragonJaw':(1,.17,False),'DragonWing':(1,.19,False),
+                  'SunWheel':(1,tau,True),'MoonWheel':(1,-tau,True)})
 
 
 def pose():
@@ -798,11 +1093,11 @@ def studio():
     sun.data.angle=.14
     sun.data.color=(1,.851,.711)
     sun.rotation_euler=Vector((.6,.64,-1)).to_track_quat('-Z','Y').to_euler()
-    focus = Vector((0,0,3.34))
+    focus = Vector((0,0,2.96))
     bpy.ops.object.camera_add(location=focus+Vector((.068,-1,.093))*48)
     cam = scene.camera = bpy.context.object
     cam.data.type='ORTHO'
-    cam.data.ortho_scale=36.05
+    cam.data.ortho_scale=37.16
     cam.rotation_euler=(focus-cam.location).to_track_quat('-Z','Y').to_euler()
     scene.render.engine='CYCLES'
     scene.cycles.samples=5
@@ -828,12 +1123,16 @@ def icons():
     camera=scene.camera
     for name,root in assets.items():
         if name.startswith('Vista'):
-            size,scale,h,x,z = 512,5.24,1.27,.223,.254
+            size,scale,h,x,z = 512,5.49,1.37,.223,.254
         elif name.startswith('Boss'):
             size,scale,h,x,z = 320,6.83,.065,-.19,.177
         elif name in ('Storm','Frost','Flare'):
             size,scale,h,x,z = 192,.721,0,.12,.216
             root.rotation_euler.y = -.56
+        elif name in ('Mark','Friend','Drone','Ice','Shield','Ship','Rope','Sentry'):
+            size,scale,h,x,z = 128,1.31,0,-.16,.141
+            if name=='Drone':
+                scale=1.57
         else:
             continue
         for key,obj in assets.items():
