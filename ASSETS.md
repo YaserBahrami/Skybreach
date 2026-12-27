@@ -4,12 +4,15 @@
 
 | Files | Origin |
 | --- | --- |
+| [voyage.glb](public/voyage.glb) and [campaign portraits](public/voyage/) | Original Blender regions, guardians, courier, enemies, props and elemental shells. The [source board](art/voyage.blend) contains 20 pivot animations. The [generator](art/voyage.py) exports 26 reusable roots and renders 21 PNGs. See the [rebuild guide](art/voyage.md). |
+| [Regional scores and boss music](public/music/) | Six original 32-second stereo instrumentals generated for Skybreach with OpenAI Sound. Tracks 0–4 follow the atlas order. Track 5 plays during boss encounters. Encoded locally as MP3 with loudness normalization and short fades. |
+| [Atlas](src/campaign/atlas.ts) and [battle overlay](src/campaign/stage.ts) | Original inline SVG route islands, paths and ore, with canvas weather, target indicators and trajectories. |
 | [fortress.glb](public/fortress.glb) and [inventory portraits](public/icons/) | Original Blender meshes, vertex paint and rigid animation pivots for the citadel, three heroes, artillery and ammunition. Cycles rendered the transparent PNGs from the same models. See the [citadel rebuild guide](art/fortress.md). |
 | [islands.glb](public/islands.glb) | Original Blender models of the floating terrain, waterfalls, trees, mountains and airship. See the [scenery rebuild guide](art/islands.md). |
 | [crest.svg](public/crest.svg) and [blades.svg](public/blades.svg) | Original vector art of the star shield and crossed swords. |
 | [logo.webp](public/logo.webp), [sky.jpg](public/sky.jpg), [sunset.jpg](public/sunset.jpg) and [storm.jpg](public/storm.jpg) | Custom title artwork and sky backdrops generated for Skybreach with OpenAI ImageGen. |
 | [onward.mp3](public/onward.mp3) | Original instrumental score generated for Skybreach with OpenAI Sound and encoded locally as a 54-second stereo MP3 at 48 kHz. |
-| [sound.ts](src/sound.ts) | The Web Audio API synthesizes wind, weapon fire, impacts, falling masonry, abilities and interface cues using oscillators and filtered noise. |
+| [sound.ts](src/sound.ts) | The Web Audio API synthesizes wind, weapon fire, impacts, falling masonry, abilities, elemental strikes, regional ambience, return fire and interface cues using oscillators and filtered noise. |
 
 The editable Blender scenes and Python generators live in [art/](art/). All game assets ship locally. Playback and rendering require no generation service.
 

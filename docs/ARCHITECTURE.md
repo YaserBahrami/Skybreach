@@ -2,7 +2,24 @@
 
 Skybreach runs entirely in the browser. [Vite](../vite.config.ts) builds an ES2022 application with relative asset paths so the same distribution can run under a repository subdirectory. The simulation runs independently of WebGL, audio, browser storage and the DOM.
 
-## Ownership and update flow
+## Campaign flow
+
+[main.ts](../src/main.ts) switches between the duel session, the atlas and a [Play](../src/campaign/play.ts) controller. Each mission owns its ammunition, pieces, clock, current wave, support kits, action history and result. The renderer, audio bus, settings and selected captain are shared. Opening the atlas leaves a saved duel intact. The atlas, workshop and editor use the DOM and suspend battlefield drawing.
+
+1. [Levels](../src/campaign/levels.ts) define objectives, health, ammunition, score thresholds, and arrays of waves. [Atlas](../src/campaign/atlas.ts) groups them by world and splits long routes into pages of eight. [Progress](../src/campaign/progress.ts) controls unlocking and one-time payments. [Author](../src/campaign/author.ts) works on a copy with its own undo stack. See [authoring](CAMPAIGN.md#create-a-mission).
+2. [Mission](../src/campaign/engine.ts) runs a deterministic planar simulation in 1/60-second steps. Aiming, predicted contact and flight share a ballistic function. Analytic motion uses the same tick clock. A held aim consumes no movement ticks. A moving aim can skip directly to the next pose. A launch records the aim wait, kit choice, weapon, arc and position.
+3. An impact can schedule pressure, combustion or fracture. Each wave has a directed acyclic support graph. A piece falls when every listed support has broken or detached. Release propagates through the graph before the next gravity step. A falling piece damages the first piece underneath according to vertical velocity. Each body resolves on impact, at the floor or after 80 ticks. Pulses originate from destroyed pieces and cannot repeatedly detonate the same object.
+4. After secondary events settle, surviving unfrozen guns fire along the lanes shown before launch. Guards intercept one lane. Friendly loss or a broken Relay takes precedence over clearing the final mark. A final clear on the last legal turn counts. Otherwise the mission evaluates the remaining budget and advances to the next wave or aim.
+5. [Stage](../src/campaign/stage.ts) draws Three.js models and a projected targeting overlay. Camera setup runs before the first pointer event. The model library loads the third GLB only when entering a mission. Rigid pivots, pooled particle buffers, shared geometry and cached material variants limit allocations. The render clock can slow down after a collapse without changing step size. Reduced motion disables that effect and idle motion. [AudioBus](../src/sound.ts) streams one active theme and routes synthesized effects and ambience separately.
+6. [Validation](../src/campaign/validation.ts) checks editor inputs before simulation. [Replay](../src/campaign/verify.ts) applies public actions, checks legality and bounds settling. A three-star replay permits verified export. The catalog's [solutions](../src/campaign/solutions.ts) are used in tests only. Draft playtests disable upgrades and progression.
+
+The campaign uses explicit anchors, severable links, falling weights and scripted orbits for repeatable puzzles. Decorative chains and articulated model parts have no separate rigid bodies. The original duel simulation continues to use Rapier for loose fort blocks.
+
+### Campaign storage
+
+`skybreach.v2.campaign` holds version 2 records keyed by mission ID, upgrade tiers, unspent ore and selected trail. The initial load reads legacy wins or training completion for a three-ore credit when the new key is absent. It preserves both v1 keys. Completion stores the highest rating and lowest shot count independently. The game pays the difference in earned stars and four ore on the first clear of each boss. The loader filters invalid fields and the saver refuses to overwrite a newer format. A failed write displays a warning. A mission in progress lives only in memory.
+
+## Duel ownership and update flow
 
 1. [main.ts](../src/main.ts) loads the profile, creates one renderer and audio bus, and waits for the models, Rapier WebAssembly and fonts. It owns the menus, modal pause state, input handlers and animation loop.
 2. [Session](../src/session.ts) translates the selected mode, arena and loadouts into match options. It owns each side's current aim, tutorial prompts, CPU timing, HUD updates and rewards. Pointer input goes through the camera's inverse projection. Sliders and keys adjust the same aim.
@@ -39,7 +56,7 @@ If both Crowns survive, the next turn gets a new wind value. Players regenerate 
 
 [AudioBus](../src/sound.ts) starts Web Audio on interaction. Separate gains feed the looping score and synthesized effects into a shared compressor. Presentation randomness stays outside the simulation.
 
-## Save format and recovery
+## Duel save format and recovery
 
 [Profile storage](../src/profile.ts) uses two independent JSON records in local storage.
 
@@ -58,4 +75,4 @@ Local play needs no server. A future online mode could add a match service along
 
 ## Verification
 
-Run `npm test` for the [simulation suite](../src/game/match.test.ts), including seeded matches, collapses, save recovery and frame-rate comparisons. The [Playwright suite](../tests/skybreach.spec.ts) exercises the visible controls, assets and persistent state through the browser with `npm run test:browser`.
+Run `npm test` for the [simulation suite](../src/game/match.test.ts), including seeded matches, collapses, save recovery and frame-rate comparisons. The [campaign tests](../src/campaign/engine.test.ts) exercise the catalog and [aim tolerance](../src/campaign/accuracy.test.ts). The [Playwright suite](../tests/skybreach.spec.ts) exercises the visible controls, assets and persistent state through the browser with `npm run test:browser`.

@@ -1,5 +1,16 @@
 # Skybreach · development log
 
+## Skybreach 2.0
+
+- Played the original training build and audited the duel simulation, user profiles, assets, tests and Pages workflow. Recorded the [direction and references](EXPANSION.md) before introducing missions.
+- Built and played five Highlands missions before expanding the route. The first slice covered limited ammunition, bridge supports, a protected ally, powder and moving targets.
+- Extended the campaign to five regions with distinct hazards and three-phase machines. Kept hand-authored layouts and action recordings independent of rendering. Added five landmarks, five terrain kits, five guardians, new pieces and elemental ammunition to the [Blender board](../art/voyage.md).
+- Connected route unlocks, workshop choices, three-star rewards and boss trails. Preserved the profile and active duel under their existing keys. Added the visual editor and required three-star replays for verified designs.
+- Reviewed aim, framing, the phone HUD and editor layouts. Adjusted the guard controls, fixed the first-tap camera race and retained the active score between consecutive missions. Added six campaign themes.
+- Recorded [browser playthroughs, validation and timing checks](QA.md) and a repeatable verification script for the existing Pages deployment.
+
+## Original release
+
 Release target — a single-player or pass-and-play artillery duel in a sky archipelago. Players defend a star crystal or shatter the rival one. A shot can change the support structure, the elevation of the gun and the tactical value of a column. Readable results and short turns take priority over a large arsenal.
 
 1. **Research and direction** — reviewed the [genre reference](https://apps.apple.com/tr/app/castle-busters/id6746328263), [Rapier collision guidance](https://rapier.rs/docs/user_guides/javascript/rigid_body_ccd/), [Three shadow mapping](https://threejs.org/manual/en/shadows.html) and [Pages workflow requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). Chose a planar artillery simulation so the projected aim and side view agree. Distinguish teams by heraldry, facing and position. Key design changes are floating islands, load-bearing towers, a crystal objective and wind-aware aim.

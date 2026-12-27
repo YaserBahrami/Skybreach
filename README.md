@@ -1,12 +1,24 @@
-# Skybreach
+# Skybreach 2.0
 
 [Play Skybreach](https://yaserbahrami.github.io/Skybreach/) · [Development notes](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) · [Asset credits](ASSETS.md)
+
+Take one cannon across five regions in **Campaign**. Bring down a bridge by cutting both piers, thread a shot past a moving courier, or freeze a powder line to save a village. The route includes 40 missions, 12 objective types and five three-phase guardians. Collect up to 120 stars, spend ore in the workshop and build your own challenge in the mission editor.
+
+![The Brass Wyrm above the Ember Dominion](docs/qa/wyrm.jpg)
+
+## First mission
+
+Choose **Campaign → 1 · Signal Hill**. Tap or drag to aim at a gold ring. The white ring shows where your shell will first make contact. Press **Fire**, then hit the second beacon. **Next** opens the next briefing. A perfect first mission earns enough ore for an upgrade.
+
+The [campaign and editor guide](docs/CAMPAIGN.md) covers shooting, timing, protection, stars, workshop choices and building a verified mission. See the [design notes](docs/EXPANSION.md) for the thinking behind the five regions.
+
+## Fortress duels
 
 Two fortresses float above the clouds. Your job is to break the golden star, the **Crown**, before the other captain breaks yours. Shoot straight through a wall, drop a loaded tower onto a support, or light a Powder chain. The front column carries the cannon, so losing a block can change your next firing angle.
 
 ![A shot lined up over Emberfall](docs/emberfall.jpg)
 
-## First battle
+### First duel
 
 Open **How to play** for a short practice duel in calm skies. Tap or click the rival star to set a shot. The gold ring shows where the shell will hit. Adjust the sliders if a roof gets in the way, then press **Fire**. The first training win unlocks the Ranger and the piercing Bolt for skirmishes.
 
@@ -24,7 +36,7 @@ Open **How to play** for a short practice duel in calm skies. Tap or click the r
 
 Tab to move between controls. Arrow keys adjust a focused slider directly. On small screens use the focus button for a close look at individual blocks. Zoom returns to the duel when you fire.
 
-## Choose a fight
+### Choose a fight
 
 - **Skirmish** pits your first fort and captain against an Easy, Normal or Hard rival. Sunspire has a breeze, Emberfall is calm and Stormwatch brings stronger gusts. The first shot is always calm.
 - **Local duel** lets two players take turns on one device. Both sides can build a separate fortress and pick a crew. Each side has access to all three weapons.
@@ -38,6 +50,8 @@ In **Fortress**, choose a piece and tap a grid square. Blocks stack from the gro
 Tap the rank badge to see XP, battle records and rewards. Skirmishes award XP even in defeat. Winning in four shots or fewer earns a bonus. Crew upgrades and banner colors appear as you progress.
 
 ## Local saves and settings
+
+Campaign clears, records, upgrades and cosmetics save separately from duels. On first entry, a previous training or skirmish win gives three starting ore. An unfinished mission restarts from its briefing. Export mission drafts as JSON before leaving the page.
 
 The game uses browser storage on the current origin. It saves the profile, settings, forts and one match between turns. Reopening mid-flight restores the preceding decision. Starting a different regular battle replaces that saved match. Clearing site data clears progress. There is no account, server-side save, analytics, payment or online matchmaking.
 
@@ -60,7 +74,7 @@ npm run build
 npm run preview
 ```
 
-The browser suite starts its own production preview on port 4173. Stop any manual preview on that port before running it.
+The browser suite starts its own production preview on port 4173. Stop any manual preview before running it, or set `SKYBREACH_PREVIEW` to the running preview origin.
 
 ```sh
 npx playwright install chromium --only-shell
@@ -68,7 +82,9 @@ npx playwright install firefox webkit
 npm run test:browser
 ```
 
-See [the verification record](docs/QA.md) for scope and limitations. See [the citadel kit](art/fortress.md) and [the scenery guide](art/islands.md) for Blender scripts, scene files and export instructions. The [architecture guide](docs/ARCHITECTURE.md) describes combat resolution, AI, rendering, save validation and a possible future network boundary.
+With a production preview running separately on port 4173, run `npm run test:voyage` for a complete playthrough with screenshots and `npm run test:performance` for a Chrome timing and allocation check. Override the URL with `SKYBREACH_URL` and set `SKYBREACH_BROWSER=chrome` to use installed Chrome.
+
+See [the verification record](docs/QA.md) for scope and limitations. See [the campaign kit](art/voyage.md), [the citadel kit](art/fortress.md) and [the scenery guide](art/islands.md) for Blender scripts, scene files and export instructions. The [architecture guide](docs/ARCHITECTURE.md) describes combat resolution, AI, rendering, save validation and a possible future network boundary.
 
 ## Publish
 
