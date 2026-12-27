@@ -7,9 +7,7 @@ export class Models {
   private variants = new Map<string, T.Material>()
   async load(names = ['islands', 'fortress']) {
     const loader = new GLTFLoader()
-    for (const gltf of await Promise.all(
-      names.map((name) => loader.loadAsync('./' + name + '.glb')),
-    )) {
+    for (const gltf of await Promise.all(names.map((name) => loader.loadAsync('./' + name + '.glb')))) {
       for (const obj of gltf.scene.children) {
         const group = new T.Group()
         group.add(obj.clone())

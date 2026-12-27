@@ -36,7 +36,8 @@ export class AudioBus {
         wind.loop = true
         const band = c.createBiquadFilter(),
           g = c.createGain()
-        this.ambience=band; this.air=g
+        this.ambience = band
+        this.air = g
         band.type = 'bandpass'
         band.frequency.value = 380
         band.Q.value = 0.6
@@ -50,37 +51,68 @@ export class AudioBus {
       /* A blocked audio device must not stop play. */
     }
   }
-  region(index=-1,boss=false){
-    const score=boss?5:index
-    if(this.ambience&&this.air){
-      this.ambience.frequency.setTargetAtTime([510,275,1350,125,820][index]??380,0,.25)
-      this.air.gain.setTargetAtTime([.022,.08,.028,.12,.018][index]??.038,0,.25)
+  region(index = -1, boss = false) {
+    const score = boss ? 5 : index
+    if (this.ambience && this.air) {
+      this.ambience.frequency.setTargetAtTime([510, 275, 1350, 125, 820][index] ?? 380, 0, 0.25)
+      this.air.gain.setTargetAtTime([0.022, 0.08, 0.028, 0.12, 0.018][index] ?? 0.038, 0, 0.25)
     }
-    if(this.score===score)return
-    this.score=score
-    this.track.src=score<0?'./onward.mp3':'./music/'+score+'.mp3'
+    if (this.score === score) return
+    this.score = score
+    this.track.src = score < 0 ? './onward.mp3' : './music/' + score + '.mp3'
     this.unlock()
   }
-  cue(e:Cue){
-    const {type,weapon}=e
-    const at={x:e.x,y:e.y,side:0 as const}
-    if(type==='launch'||type==='impact'){
-      if(weapon==='Frost')this.note(2200,680,.5,.21,0,'triangle')
-      if(weapon==='Flare')this.note(360,6000,.61,.62,.01,'noise')
-      if(weapon==='Storm')this.note(960,62,.37,.23,0,'sawtooth')
-      this.event({...at,type,ammo:weapon==='Bolt'||weapon==='Storm'?'Bolt':weapon==='Bomb'?'Bomb':'Ball'})
-    }else if(type==='blast')this.event({...at,type:'powder'})
-    else if(type==='break'||type==='fall')this.event({...at,type,tile:'Wood'})
-    else if(type==='shield'||type==='miss')this.event({...at,type,ammo:'Ball'})
-    else if(type==='attack'){
-      this.note(185,64,.42,.18,0,'square')
-      this.note(2600,90,.52,.49,.14,'noise')
-    }else if(type==='arc')this.note(3100,105,.17,.11,.02,'sawtooth')
-    else if(type==='freeze')this.note(1850,2950,.5,.1)
-    else if(type==='fire')this.note(870,110,.48,.4,0,'noise')
-    else if(type==='repair')this.note(450,1120,.4,.33,0,'triangle')
-    else if(type==='wave')this.note(210,95,.64,.17,0,'sawtooth')
-    else this.end(type==='win')
+  scenery(index: number, moving: boolean, boss: boolean) {
+    if (boss) {
+      this.note(68 + index * 7, 30, 1.3, 0.2)
+      this.note(680, 90, 0.5, 0.16, 0.2, 'noise')
+    }
+    if (moving) {
+      this.note(206, 114, 0.28, 0.07, 0, 'triangle')
+      this.note(2100, 390, 0.52, 0.11, 0.06, 'noise')
+    }
+    if (index === 0) {
+      this.note(1520, 2750, 0.17, 0.026)
+      this.note(2300, 1580, 0.19, 0.028, 0.15)
+    } else if (index === 1) {
+      this.note(190, 1400, 1.7, 0.15, 0, 'noise')
+      this.note(1250, 210, 1.4, 0.08, 0.71, 'noise')
+    } else if (index === 2) {
+      this.note(1330, 1680, 1.23, 0.027)
+      this.note(1750, 100, 0.65, 0.055, 0.2, 'noise')
+    } else if (index === 3) {
+      for (let i = 0; i < 5; i++) this.note(430 + i * 580, 72, 0.26, 0.11, i * 0.16, 'noise')
+    } else {
+      this.note(760, 1060, 0.78, 0.027)
+      this.note(1570, 2070, 0.97, 0.021, 0.31)
+    }
+  }
+  cue(e: Cue) {
+    const { type, weapon } = e
+    const at = { x: e.x, y: e.y, side: 0 as const }
+    if (type === 'launch' || type === 'impact') {
+      if (weapon === 'Frost') this.note(2200, 680, 0.5, 0.21, 0, 'triangle')
+      if (weapon === 'Flare') this.note(360, 6000, 0.61, 0.62, 0.01, 'noise')
+      if (weapon === 'Storm') this.note(960, 62, 0.37, 0.23, 0, 'sawtooth')
+      this.event({
+        ...at,
+        type,
+        ammo: weapon === 'Bolt' || weapon === 'Storm' ? 'Bolt' : weapon === 'Bomb' ? 'Bomb' : 'Ball',
+      })
+    } else if (type === 'blast') this.event({ ...at, type: 'powder' })
+    else if (type === 'break' || type === 'fall') {
+      if (e.piece === 'Ice') this.note(2500, 1100, 0.44, 0.08, 0.04, 'triangle')
+      this.event({ ...at, type, tile: 'Wood' })
+    } else if (type === 'shield' || type === 'miss') this.event({ ...at, type, ammo: 'Ball' })
+    else if (type === 'attack') {
+      this.note(185, 64, 0.42, 0.18, 0, 'square')
+      this.note(2600, 90, 0.52, 0.49, 0.14, 'noise')
+    } else if (type === 'arc') this.note(3100, 105, 0.17, 0.11, 0.02, 'sawtooth')
+    else if (type === 'freeze') this.note(1850, 2950, 0.5, 0.1)
+    else if (type === 'fire') this.note(870, 110, 0.48, 0.4, 0, 'noise')
+    else if (type === 'repair') this.note(450, 1120, 0.4, 0.33, 0, 'triangle')
+    else if (type === 'wave') this.note(210, 95, 0.64, 0.17, 0, 'sawtooth')
+    else this.end(type === 'win')
   }
   suspend() {
     this.track.pause()

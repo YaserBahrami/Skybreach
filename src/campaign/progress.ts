@@ -1,4 +1,4 @@
-import { load, read, write } from '../profile'
+import { load, read, write, SAVE } from '../profile'
 import { weapons, type Upgrades } from './types'
 import { levels } from './levels'
 
@@ -24,11 +24,11 @@ export type Gear = keyof Upgrades
 
 export const trailColor = (p: Progress) => trails[p.trail][1]
 export const beaten = (p: Progress, world: number) =>
-  levels.some(l => l.world === world && l.kind === 'Boss' && p.records[l.id])
+  levels.some((l) => l.world === world && l.kind === 'Boss' && p.records[l.id])
 
 /** A v1 profile is still authoritative for duels. Migrate additively and leave the
  * original profile and checkpoint intact, including on storage failures. */
-export function loadProgress(raw: unknown = read(CAMPAIGN), legacy: unknown = read('skybreach.v1')): Progress {
+export function loadProgress(raw: unknown = read(CAMPAIGN), legacy: unknown = read(SAVE)): Progress {
   const p: Progress = { version: 2, records: {}, upgrades: {}, ore: 0, trail: 0 }
   if (raw == null) {
     const { stats } = load(legacy)
@@ -59,21 +59,30 @@ export function saveProgress(p: Progress) {
   return write(CAMPAIGN, p)
 }
 
-export const current = (p: Progress) =>
-  (levels.find(l => !p.records[l.id]) ?? levels[levels.length - 1]).id
+export const current = (p: Progress) => (levels.find((l) => !p.records[l.id]) ?? levels[levels.length - 1]).id
 
 export function unlocked(p: Progress, id: number) {
-  return levels.some(l => l.id === id) && id <= current(p)
+  return levels.some((l) => l.id === id) && id <= current(p)
 }
 
 export const stars = (p: Progress) => Object.values(p.records).reduce((sum, r) => sum + r.stars, 0)
 export function honors(p: Progress) {
   const records = Object.values(p.records)
   return [
-    { name: 'Deadeye', goal: 'Win in one shot', count: records.some(r => r.shots === 1) ? 1 : 0, total: 1 },
-    { name: 'High marks', goal: 'Earn three stars', count: records.filter(r => r.stars === 3).length, total: 10 },
+    { name: 'Deadeye', goal: 'Win in one shot', count: records.some((r) => r.shots === 1) ? 1 : 0, total: 1 },
+    {
+      name: 'High marks',
+      goal: 'Earn three stars',
+      count: records.filter((r) => r.stars === 3).length,
+      total: 10,
+    },
     { name: 'Star sailor', goal: 'Collect stars', count: stars(p), total: levels.length * 3 },
-    { name: 'Skybreaker', goal: 'Defeat every boss', count: levels.filter(l => l.kind === 'Boss' && p.records[l.id]).length, total: 5 },
+    {
+      name: 'Skybreaker',
+      goal: 'Defeat every boss',
+      count: levels.filter((l) => l.kind === 'Boss' && p.records[l.id]).length,
+      total: 5,
+    },
   ]
 }
 
@@ -81,7 +90,7 @@ export function honors(p: Progress) {
  * awards the difference so a single level can't be farmed for endless ore. */
 export function win(p: Progress, id: number, rating: number, shots: number) {
   const rewards: string[] = []
-  const level = levels.find(l => l.id === id)
+  const level = levels.find((l) => l.id === id)
   if (!level || !unlocked(p, id) || ![1, 2, 3].includes(rating) || !Number.isSafeInteger(shots) || shots < 1)
     return { ore: 0, rewards }
   const old = p.records[id]
@@ -94,7 +103,7 @@ export function win(p: Progress, id: number, rating: number, shots: number) {
     rewards.push(trails[level.world + 1][0] + ' trail unlocked')
   }
   for (const medal of honors(p)) {
-    if (medal.count >= medal.total && before.some(b => b.name === medal.name && b.count < b.total))
+    if (medal.count >= medal.total && before.some((b) => b.name === medal.name && b.count < b.total))
       rewards.push(medal.name + ' medal')
   }
   p.ore += ore
@@ -102,8 +111,9 @@ export function win(p: Progress, id: number, rating: number, shots: number) {
 }
 
 export function unlockAt(key: Gear) {
-  if (key === 'crew' || key === 'fort') return levels.find(l => l.hp || l.kind === 'Defense')?.id
-  return levels.find(l => l.ammo[key])?.id
+  if (key === 'crew' || key === 'fort')
+    return levels.find((l) => ['Defense', 'Boss', 'Escort'].includes(l.kind))?.id
+  return levels.find((l) => l.ammo[key])?.id
 }
 
 export const price = (tier: number) => [3, 6][tier]
@@ -111,12 +121,13 @@ export const price = (tier: number) => [3, 6][tier]
 export function workshopAction(p: Progress, action: string, value: string) {
   if (action === 'trail') {
     const index = Number(value)
+    if (String(index) !== value) return false
     if (index !== 0 && (!Number.isInteger(index) || !trails[index] || !beaten(p, index - 1))) return false
     p.trail = index
     return true
   }
   if (action !== 'forge') return false
-  const key = equipment.find(k => k === value)
+  const key = equipment.find((k) => k === value)
   if (!key || !unlocked(p, unlockAt(key) ?? -1)) return false
   const tier = p.upgrades[key] ?? 0
   if (tier >= 2 || p.ore < price(tier)) return false

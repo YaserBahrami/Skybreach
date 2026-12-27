@@ -1,0 +1,250 @@
+.drawing {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  overflow: auto;
+  background:
+    linear-gradient(#062452a8, #10244ce6),
+    url('/sky.jpg') center/cover;
+  font-size: 14px;
+  padding: max(14px, env(safe-area-inset-top)) 12px max(22px, env(safe-area-inset-bottom));
+}
+.draw-wrap {
+  max-width: 1290px;
+  margin: auto;
+}
+.draw-tools,
+.draw-fields {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.drawing button {
+  min-height: 35px;
+  padding: 6px 10px;
+  font-size: 16px;
+  line-height: 1.1;
+  border-radius: 9px;
+}
+.draw-tools {
+  margin: 6px 0 16px;
+}
+.draw-tools h2 {
+  font-size: clamp(24px, 4vw, 39px);
+  margin: 0 auto 0 6px;
+}
+.draw-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(312px, 30vw, 410px);
+  gap: 12px;
+  align-items: start;
+}
+.draw-area,
+.drawing aside {
+  padding: 14px;
+  border-radius: 20px;
+  background: #072557e8;
+  border: 2px solid #749bcb;
+  box-shadow: 0 6px #081c3e;
+}
+.draw-grid {
+  aspect-ratio: 14/8;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  position: relative;
+  background:
+    linear-gradient(#112e79ad, #135294bd),
+    url('/sky.jpg') center/cover;
+  isolation: isolate;
+}
+.draw-grid button {
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  box-shadow: none;
+  background: none;
+  border: 1px solid #b8edff36;
+  border-radius: 1px;
+}
+.draw-grid button:hover {
+  background: #b3fcff36;
+  transform: none;
+}
+.draw-grid svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: #ffce52;
+  stroke-width: 0.08;
+  stroke-dasharray: 0.19 0.08;
+}
+.draw-piece {
+  position: absolute;
+  width: 7.14%;
+  height: 12.5%;
+  translate: -50% -50%;
+  z-index: 1;
+}
+.draw-piece img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.draw-piece small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: #051943db;
+  border-radius: 3px;
+  font: 12px var(--display);
+  padding: 1px 3px;
+}
+.draw-piece.marked {
+  outline: 2px solid #ffdb54;
+  outline-offset: -2px;
+}
+.draw-piece.focus {
+  outline: 3px solid #62faff;
+  outline-offset: 0;
+  z-index: 2;
+}
+.draw-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px 5px;
+  margin: 12px 0 16px;
+}
+.draw-palette button {
+  flex-direction: column;
+  font-size: 14px;
+  padding: 4px 0;
+  gap: 1px;
+}
+.draw-palette img {
+  width: 32px;
+  height: 31px;
+}
+.drawing label {
+  display: block;
+  color: #c1e7ff;
+  margin-bottom: 6px;
+}
+.drawing h3 {
+  margin: 5px 0;
+}
+.draw-fields {
+  gap: 4px 9px;
+  margin: 3px 0;
+}
+.draw-fields label {
+  flex: 1;
+}
+.draw-ammo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px 9px;
+}
+.drawing :is(input:not([type='checkbox']), textarea, select) {
+  display: block;
+  resize: vertical;
+  font: 800 15px Nunito;
+  padding: 5px 7px;
+  min-width: 52px;
+  width: 100%;
+  border-radius: 7px;
+  border: 1px solid #506fa7;
+  color: white;
+  background: #061b41;
+  user-select: text;
+  pointer-events: auto;
+}
+.drawing [hidden] {
+  display: none !important;
+}
+.drawing input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+.drawing p {
+  margin: 10px 0 0;
+  line-height: 1.32;
+  text-wrap: pretty;
+  color: #bad7ff;
+}
+.drawing .draw-status {
+  color: #99ffc8;
+  background: #041a419e;
+  border-radius: 7px;
+  padding: 9px;
+  margin: 6px 0;
+}
+.draw-status.bad {
+  color: #ffcf8c;
+}
+@media (max-width: 880px) {
+  .draw-columns {
+    grid-template-columns: 1fr;
+  }
+  .draw-area,
+  .drawing aside {
+    padding: 9px;
+  }
+  .drawing {
+    padding-inline: 5px;
+  }
+  .draw-grid {
+    min-width: 480px;
+  }
+  .draw-board {
+    overflow: auto;
+    padding: 3px;
+  }
+  .draw-palette button {
+    font-size: 13px;
+  }
+  .drawing button:not(.draw-piece) {
+    font-size: 14px;
+  }
+}
+.draw-area,
+.draw-columns aside,
+.draw-board {
+  min-width: 0;
+}
+.drawing aside .draw-fields:has(select) {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+}
+.drawing select {
+  padding-inline: 4px;
+}
+@media (max-width: 540px) {
+  .draw-grid {
+    min-width: 0;
+  }
+  .draw-piece small {
+    font-size: 9px;
+    padding: 0 1px;
+  }
+  .draw-palette {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .draw-tools h2 {
+    margin: 0 auto 0 0;
+    font-size: 20px;
+  }
+  .drawing .draw-tools {
+    gap: 6px;
+  }
+  .drawing .draw-tools button {
+    padding-inline: 7px;
+  }
+  .drawing .draw-tools .square {
+    width: 34px;
+  }
+}

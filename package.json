@@ -1,6 +1,6 @@
 {
   "name": "skybreach",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "test:voyage": "node tests/voyage.mjs",
+    "test:performance": "node tests/performance.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",

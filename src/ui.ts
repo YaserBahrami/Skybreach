@@ -143,7 +143,7 @@ export function menu(p: Profile) {
     <h1><img draggable="false" src="./logo.webp" alt="Skybreach"></h1>
     <div class="actions">
       ${btn('chart', icon('MapIcon') + 'Campaign', 'gold battle route')}
-      <div class="duel-row">${btn('battle','<img class="blades" alt="" src="./blades.svg">' + (saved?'New battle':'Battle'),'major')}${saved?named('continue','Resume','Play','major'):''}</div>
+      <div class="duel-row">${btn('battle', '<img class="blades" alt="" src="./blades.svg">' + (saved ? 'New battle' : 'Battle'), 'major')}${saved ? named('continue', 'Resume', 'Play', 'major') : ''}</div>
       ${btn('editor', '<span class="castle-icon">' + image('Turret') + image('Roof') + '</span>Fortress', 'major')}
       ${btn('crew', image(p.teams[0].unit) + 'Crew', 'major')}
     </div>

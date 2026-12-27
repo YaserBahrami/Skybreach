@@ -134,7 +134,15 @@ export class Effects {
         v = (2 + Math.random() * 9) * size
       const stone = i % 3 === 0 && !launch && !ability,
         smoke = i % 4 === 1 && !ability
-      const c = stone ? chips[i % 5] : smoke ? '#e7dcd5' : tint && i % 2 ? tint : ability ? '#8cffff' : fire[i % 5]
+      const c = stone
+        ? chips[i % 5]
+        : smoke
+          ? '#e7dcd5'
+          : tint && i % 2
+            ? tint
+            : ability
+              ? '#8cffff'
+              : fire[i % 5]
       this.spawn(
         x,
         y,
