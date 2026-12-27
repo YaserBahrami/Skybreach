@@ -1,0 +1,612 @@
+@media (max-width: 950px) {
+  .dock {
+    padding: 9px 10px 13px;
+    gap: 10px;
+  }
+  .weapons {
+    gap: 6px;
+  }
+  .weapon {
+    min-width: 51px;
+  }
+  .ability {
+    min-width: 67px;
+  }
+  .aim {
+    width: 213px;
+  }
+  .aim label,
+  .aim output {
+    font-size: 16px;
+  }
+  .fire {
+    padding-inline: 17px;
+    font-size: 24px;
+  }
+  .fire svg {
+    display: none;
+  }
+}
+@media (max-width: 779px) {
+  .edit-page header button {
+    padding-inline: 11px;
+    font-size: 16px;
+  }
+  .edit-page h2 {
+    font-size: 26px;
+  }
+  .builder {
+    top: auto;
+    bottom: var(--bottom);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(96vw, 460px);
+    max-height: 60%;
+    padding: 11px 12px 18px;
+  }
+  .builder .choose:not(.tool) {
+    min-height: 36px;
+  }
+  .build-count {
+    margin: 9px 0;
+  }
+  .build-count button {
+    height: 31px;
+    min-height: 31px;
+  }
+  .cell {
+    height: min(4.7vh, 43px);
+  }
+  .builder p {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .tool {
+    height: 45px;
+    font-size: 13px;
+  }
+  .tool > img {
+    height: 28px;
+  }
+}
+@media (max-width: 680px) {
+  .hudtop {
+    gap: 6px;
+    left: 8px;
+    right: 8px;
+    top: max(10px, env(safe-area-inset-top));
+  }
+  .hudtop .square {
+    position: relative;
+    height: 41px;
+    min-height: 41px;
+    width: 39px;
+    font-size: 16px;
+  }
+  .hp,
+  .weather {
+    padding: 5px 8px;
+    flex: 1;
+    border-radius: 11px;
+  }
+  .weather {
+    flex: 0 0 72px;
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .weather b {
+    font-size: 14px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .hp .bar {
+    height: 12px;
+  }
+  .hp b {
+    font-size: 15px;
+  }
+  .hp svg {
+    font-size: 11px;
+  }
+  .hp img {
+    display: none;
+  }
+  .order {
+    top: max(74px, calc(env(safe-area-inset-top) + 62px));
+    font-size: 17px;
+  }
+  .dock {
+    width: min(97vw, 442px);
+    display: grid;
+    grid-template-columns: 1fr 24%;
+    padding: 9px 12px 13px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 9px;
+  }
+  .weapons {
+    grid-column: 1/3;
+  }
+  .weapon,
+  .ability {
+    flex: 1;
+    min-width: 0;
+    height: 68px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  .ability {
+    flex: 1.2;
+  }
+  .weapon img {
+    height: 29px;
+  }
+  .ability img {
+    height: 39px;
+  }
+  .aim {
+    width: auto;
+  }
+  .aim input {
+    margin: 0 0 0 auto;
+    width: calc(100% - 90px);
+  }
+  .fire {
+    height: 65px;
+    min-width: 0;
+    font-size: 23px;
+  }
+  .hint {
+    bottom: calc(197px + env(safe-area-inset-bottom));
+    font-size: 14px;
+  }
+  .actions button {
+    font-size: 23px;
+    height: 51px;
+  }
+  .actions .battle {
+    font-size: 34px;
+    height: 64px;
+  }
+  .actions {
+    width: 210px;
+  }
+  dialog {
+    padding: 19px 15px 26px;
+  }
+  h2 + .square {
+    width: 35px;
+    min-height: 35px;
+    height: 35px;
+  }
+  .row {
+    gap: 7px;
+  }
+  .mode,
+  .upgrade,
+  .swatch,
+  .portrait {
+    font-size: 15px;
+  }
+  .swatch {
+    font-size: 14px;
+  }
+  .slider input {
+    width: 48%;
+  }
+}
+@media (max-aspect-ratio: 92/100) {
+  .actions {
+    top: 70%;
+    gap: 15px;
+  }
+  .actions:has([data-act='continue']) {
+    top: 68%;
+  }
+  h1 {
+    width: min(90vw, 60vh);
+    top: 14%;
+  }
+  footer {
+    bottom: max(4vh, var(--bottom));
+  }
+  .home .square {
+    width: 41px;
+    height: 42px;
+    min-height: 40px;
+    font-size: 17px;
+  }
+  .profile {
+    min-height: 42px;
+    padding-block: 3px;
+    font-size: 16px;
+    gap: 2px;
+  }
+  .badge {
+    width: 46px;
+    height: 48px;
+    font-size: 22px;
+  }
+  .profile > div {
+    width: 86px;
+  }
+}
+@media (max-height: 650px) {
+  .actions {
+    width: 184px;
+    gap: 13px;
+  }
+  .actions button {
+    height: 44px;
+    min-height: 44px;
+    font-size: 21px;
+  }
+  .actions .battle {
+    height: 56px;
+    font-size: 29px;
+  }
+  .glass {
+    font-size: 16px;
+    min-height: 37px;
+  }
+  .mode {
+    min-height: 65px;
+  }
+  dialog {
+    padding-block: 16px 21px;
+  }
+  dialog p {
+    margin-top: 12px;
+  }
+  dialog h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+  .label {
+    padding: 13px 0 7px;
+  }
+  .wide {
+    min-height: 44px;
+    margin-top: 16px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  :root {
+    --pad: 10px;
+  }
+  .profile {
+    font-size: 14px;
+    min-height: 38px;
+    padding-block: 3px;
+    gap: 3px;
+  }
+  .profile > div {
+    width: 78px;
+  }
+  .badge {
+    width: 41px;
+    height: 46px;
+    font-size: 21px;
+  }
+  .square,
+  .home .square {
+    width: 38px;
+    height: 38px;
+    min-height: 36px;
+    font-size: 16px;
+  }
+  h1 {
+    width: 72vh;
+    top: 2%;
+  }
+  .actions {
+    top: 54%;
+    width: clamp(146px, 40vh, 196px);
+    gap: 12px;
+  }
+  .actions button {
+    height: 10vh;
+    min-height: 32px;
+    border-width: 2px;
+    border-radius: 12px;
+    font-size: 5vh;
+    box-shadow:
+      inset 0 2px 0 #fff5,
+      inset 0 0 0 1px var(--rim),
+      0 3px var(--lip),
+      0 5px #0e1b40;
+  }
+  .actions .battle {
+    height: 13vh;
+    font-size: 6.5vh;
+  }
+  .glass {
+    min-height: 30px;
+    padding-block: 4px;
+    font-size: 15px;
+  }
+  footer {
+    bottom: 4vh;
+  }
+  .hudtop {
+    top: 6px;
+    gap: 13px;
+  }
+  .hp,
+  .weather {
+    height: 40px;
+    padding: 3px 7px;
+    gap: 4px;
+    border-radius: 10px;
+    flex: 0 0 22vw;
+  }
+  .hp img {
+    height: 29px;
+    width: 29px;
+  }
+  .hp b {
+    font-size: 14px;
+  }
+  .hp .bar {
+    height: 9px;
+    margin-top: 1px;
+  }
+  .weather {
+    gap: 0;
+    flex-basis: 80px;
+    font-size: 11px;
+  }
+  .weather b {
+    font-size: 14px;
+  }
+  .order {
+    top: 53px;
+    font-size: 14px;
+    padding: 3px 9px;
+  }
+  .hint {
+    bottom: 85px;
+    font-size: 12px;
+    padding: 5px 10px;
+    max-width: 60%;
+  }
+  .dock {
+    display: flex;
+    bottom: 5px;
+    width: max-content;
+    padding: 4px 9px 8px;
+    border-radius: 15px;
+  }
+  .weapons {
+    gap: 6px;
+  }
+  .weapon,
+  .ability {
+    height: 54px;
+    font-size: 13px;
+    border-radius: 9px;
+    min-width: 45px;
+  }
+  .weapon small {
+    font-size: 11px;
+    line-height: 12px;
+  }
+  .weapon img {
+    height: 23px;
+  }
+  .ability {
+    min-width: 57px;
+  }
+  .ability img {
+    height: 32px;
+  }
+  .energy {
+    min-width: 29px;
+    font-size: 15px;
+  }
+  .aim {
+    width: clamp(160px, 31vw, 296px);
+    gap: 0;
+  }
+  .aim label {
+    font-size: 14px;
+  }
+  .aim input {
+    height: 28px;
+    width: calc(100% - 83px);
+    margin: 0 0 0 auto;
+  }
+  .aim output {
+    font-size: 14px;
+    width: 39px;
+  }
+  .aim input::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+  }
+  .fire {
+    height: 49px;
+    font-size: 21px;
+    padding-inline: 13px;
+  }
+  .edit-page header {
+    top: 5px;
+  }
+  .edit-page header button {
+    min-height: 34px;
+    font-size: 14px;
+  }
+  .edit-page h2 {
+    font-size: 22px;
+  }
+  .builder {
+    top: 57%;
+    bottom: auto;
+    left: auto;
+    right: 8px;
+    transform: translateY(-50%);
+    max-height: 78%;
+    width: 44%;
+    padding: 10px;
+  }
+  .cell {
+    height: 28px;
+  }
+  .builder p {
+    font-size: 12px;
+  }
+  .tool {
+    height: 44px;
+    font-size: 13px;
+  }
+  .tool > img {
+    height: 24px;
+  }
+}
+@media (max-width: 570px) and (orientation: landscape) {
+  .weapons {
+    gap: 3px;
+  }
+  .weapon {
+    min-width: 38px;
+  }
+  .ability {
+    min-width: 50px;
+  }
+  .dock {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .fire {
+    padding-inline: 6px;
+    font-size: 18px;
+  }
+  .hp img {
+    display: none;
+  }
+  .profile {
+    max-width: 45px;
+    padding-right: 0;
+  }
+  .profile > div,
+  .profile > svg {
+    display: none;
+  }
+}
+@media (max-height: 720px) and (orientation: portrait) {
+  .actions {
+    top: 65%;
+  }
+  .actions:has([data-act='continue']) {
+    top: 62%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.reduce * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 680px) {
+  .scope {
+    right: 9px;
+    top: max(72px, calc(env(safe-area-inset-top) + 65px));
+  }
+  .scope button {
+    height: 38px;
+    width: 38px;
+    min-height: 38px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .scope {
+    top: 56px;
+  }
+  .scope button {
+    height: 34px;
+    width: 36px;
+    min-height: 34px;
+  }
+}
+@media (max-width: 779px) and (orientation: portrait) {
+  .builder {
+    padding: 9px 12px 15px;
+    bottom: 8px;
+    max-height: 59%;
+  }
+  .builder p {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .tool {
+    height: 41px;
+  }
+  .tool img {
+    height: 24px;
+  }
+  .cell {
+    height: min(4vh, 44px);
+  }
+  .builder .wide {
+    margin-top: 9px;
+    min-height: 36px;
+    padding: 4px;
+  }
+}
+@media (max-aspect-ratio: 92/100) and (min-aspect-ratio: 58/100) {
+  .actions {
+    top: 72%;
+  }
+  .actions:has([data-act='continue']) {
+    top: 69%;
+  }
+  h1 {
+    top: 10%;
+    width: min(72vw, 51vh);
+  }
+}
+@media (max-width: 374px) {
+  .hp b {
+    font-size: 13px;
+  }
+  .hp {
+    padding-inline: 5px;
+  }
+  .hp b {
+    gap: 1px;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .home .actions:has([data-act='continue']) {
+    top: 69.5%;
+    gap: 12px;
+  }
+  .actions:has([data-act='continue']) button {
+    font-size: 20px;
+    min-height: 36px;
+    height: 5.9vh;
+  }
+  .actions:has([data-act='continue']) button.battle {
+    font-size: 26px;
+    min-height: 47px;
+    height: 7vh;
+  }
+}
+@media (max-width: 680px) and (max-height: 700px) and (orientation: portrait) {
+  .actions {
+    top: 69%;
+  }
+  .home .actions:has([data-act='continue']) {
+    top: 67.5%;
+    gap: 12px;
+  }
+  h1 {
+    width: 80vw;
+  }
+}

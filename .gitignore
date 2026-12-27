@@ -1,0 +1,10 @@
+.DS_Store
+*.blend[0-9]*
+node_modules/
+dist/
+test-results/
+playwright-report/
+.source/
+.env*
+__pycache__/
+*.pyc

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 90 90">
+<defs>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a5d6ff"/></linearGradient>
+<linearGradient id="hilt" x2="0" y2="1"><stop stop-color="#ffff99"/><stop offset="1" stop-color="#ed8911"/></linearGradient>
+<g id="s" stroke-width="3.8" stroke="#241932" stroke-linejoin="round" transform="rotate(45 45 45)">
+<path d="M37 67V-2L45-13L53-2V67Z" fill="url(#steel)"/><path d="M45-9L51-1V64H45" fill="#7a99c9" stroke="none"/>
+<path d="M40 69H50V91H40Z" fill="#a95421"/><path d="M41 77L49 73M41 84L49 80" stroke="#643026" stroke-width="2.4"/>
+<path d="M28 62L45 66L62 62L65 69L45 75L25 69ZM38 89H52L53 96L45 100L37 96Z" fill="url(#hilt)"/>
+<path d="M45 61L52 68L45 75L38 68Z" fill="#16c5ff" stroke-width="2.6"/></g>
+</defs>
+<use xlink:href="#s" transform="translate(90) scale(-1 1)"/><use xlink:href="#s"/>
+</svg>
